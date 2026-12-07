@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the article and this software version."
+title: "AbiOmics: abiotic-stress classification of single Arabidopsis RNA-seq transcriptomes"
+version: "1.2.0"
+date-released: "2026-11-06"
+license: MIT
+authors:
+  - family-names: "Park"
+    given-names: "Minkyu"
+keywords:
+  - Arabidopsis thaliana
+  - abiotic stress
+  - RNA-seq
+  - transcriptome classification
