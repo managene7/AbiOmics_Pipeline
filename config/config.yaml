@@ -1,0 +1,53 @@
+# AbiOmics v1.2 — configuration of the article's classifier run.
+# Paths are relative to the repository folder (run from there). Every output goes to --outdir.
+# cuda_device = GPU index (ignored without CUDA; override with --cuda-device).
+
+random_seed: 1
+data:
+  data_path: data
+  index_column: Gene_ID
+  tpm_threshold: 20
+  tpm_file: 20260927_SRA_list_gene_TPM_all.csv
+  count_file: 20260927_SRA_list_gene_Count_all.csv
+  id_file: 20261102_sample_labels_v4_heat35_coldrec.csv
+  control_label: control
+  stress_types:
+  - salt
+  - cold
+  - heat
+  - drought
+split:
+  mode: holdout_biosample
+  n_control_training: 117
+  n_control_testing: 13
+  n_samples_training: 117
+  n_samples_testing: 13
+  test_overrides: {}
+  n_group_folds: 5
+  balance_training: true
+  val_fraction_groups: 0.2
+  biosample_file: data/20261031_run_biosample_map_v3.csv
+cv:
+  n_folds: 5
+  nested: true
+deseq:
+  log2fc_threshold: 1.0
+  padj_threshold: 0.001
+  n_deg_per_direction: 15
+  n_cpus: 16
+training:
+  n_epochs: 4000
+  early_stop_patience: 500
+  min_epoch: 100
+  batch_size: 84
+  learning_rate: 0.005
+  cuda_device: 0
+shap:
+  run: true
+  device: cpu
+  n_background: 100
+  top_n_genes: 20
+output:
+  export_path: Export
+  plot_dpi: 300
+  plot_format: pdf
